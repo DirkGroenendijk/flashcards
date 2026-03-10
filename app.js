@@ -852,8 +852,15 @@ function renderMandarinAnswer(card) {
 }
 
 function revealAnswer() {
+  const currentEntry = state.session.queue[state.session.currentIndex];
   state.session.revealed = true;
   persistAndRender();
+
+  if (currentEntry?.direction === "en-zh") {
+    window.setTimeout(() => {
+      speakCurrentCard();
+    }, 120);
+  }
 }
 
 function gradeCurrentCard(isCorrect) {

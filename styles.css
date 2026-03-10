@@ -25,6 +25,7 @@ body {
     radial-gradient(circle at top left, rgba(110, 174, 232, 0.18), transparent 28%),
     radial-gradient(circle at top right, rgba(214, 226, 238, 0.7), transparent 24%),
     linear-gradient(180deg, #f9fcff 0%, #edf3f8 100%);
+  -webkit-text-size-adjust: 100%;
 }
 
 button,
@@ -123,6 +124,7 @@ p {
 
 .layout {
   grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: start;
 }
 
 .panel {
@@ -190,6 +192,7 @@ textarea {
 button {
   border: 0;
   border-radius: 999px;
+  min-height: 44px;
   padding: 12px 18px;
   background: var(--accent);
   color: #fff;
@@ -273,6 +276,11 @@ button:hover {
   gap: 8px;
 }
 
+.card-tools button,
+.study-actions button {
+  white-space: nowrap;
+}
+
 .card-body {
   display: grid;
   align-content: center;
@@ -349,6 +357,7 @@ button:hover {
 .library-table-wrap {
   overflow: auto;
   margin-top: 12px;
+  -webkit-overflow-scrolling: touch;
 }
 
 table {
@@ -381,6 +390,10 @@ td {
 }
 
 @media (max-width: 1080px) {
+  .app-shell {
+    padding: 20px;
+  }
+
   .hero,
   .layout {
     grid-template-columns: 1fr;
@@ -396,26 +409,168 @@ td {
   .hero-stats {
     grid-template-columns: repeat(2, 1fr);
   }
+
+  .library-filter {
+    min-width: 200px;
+  }
 }
 
 @media (max-width: 720px) {
   .app-shell {
-    padding: 16px;
+    padding: 14px;
   }
 
-  .hero,
-  .panel,
-  .flashcard {
-    padding: 18px;
-  }
-
+  .layout,
   .hero-stats {
-    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .hero {
+    gap: 12px;
+    margin-bottom: 10px;
+    padding: 14px;
   }
 
   .section-title,
   .card-footer,
   .card-meta {
     flex-wrap: wrap;
+  }
+
+  .panel {
+    padding: 14px;
+  }
+
+  .control-grid,
+  .import-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .section-title {
+    align-items: flex-start;
+  }
+
+  .study-actions,
+  .card-tools {
+    width: 100%;
+  }
+
+  .study-actions {
+    justify-content: stretch;
+  }
+
+  .study-actions button,
+  .card-tools button,
+  #revealBtn,
+  #correctBtn,
+  #wrongBtn,
+  .library-filter {
+    width: 100%;
+  }
+
+  .card-tools {
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  .flashcard {
+    min-height: 0;
+    padding: 14px;
+    border-radius: 22px;
+  }
+
+  .card-body {
+    min-height: 180px;
+    gap: 8px;
+  }
+
+  .hanzi {
+    font-size: clamp(2.2rem, 14vw, 3.6rem);
+  }
+
+  .pinyin {
+    font-size: 1.05rem;
+  }
+
+  .english {
+    font-size: clamp(1.45rem, 7vw, 2rem);
+  }
+
+  .review-actions {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  #correctBtn,
+  #wrongBtn {
+    min-width: 0;
+  }
+
+  th,
+  td {
+    padding: 9px 6px;
+  }
+
+  .empty-state {
+    padding: 22px 16px;
+  }
+}
+
+@media (max-width: 520px) {
+  .app-shell {
+    padding: 12px;
+  }
+
+  .hero {
+    padding: 12px;
+  }
+
+  h1 {
+    line-height: 1.08;
+  }
+
+  .hero-copy,
+  .supporting-text,
+  .library-meta,
+  label,
+  .full-width {
+    font-size: 0.9rem;
+  }
+
+  .hero-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .stat-card {
+    padding: 10px;
+  }
+
+  .toggle-row {
+    gap: 10px;
+  }
+
+  .toggle {
+    width: 100%;
+  }
+
+  .toggle span {
+    line-height: 1.35;
+  }
+
+  .card-meta {
+    gap: 12px;
+  }
+
+  .badge {
+    font-size: 0.76rem;
+  }
+
+  .library-table-wrap {
+    margin-top: 10px;
+  }
+
+  table {
+    min-width: 620px;
   }
 }
